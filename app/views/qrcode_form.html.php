@@ -981,6 +981,14 @@ document.querySelector('#form_convertir_nutritionnelle').addEventListener('submi
     }
 });
 
+document.querySelector('#form-edition').addEventListener('submit', function(e) {
+    if (document.querySelector('#nutri_simple_tav').value && document.querySelector('#teneur_sucre').value) {
+        if (! parseInt(document.querySelector('#nutritionnel_sucres').value) && ! parseInt(document.querySelector('#nutritionnel_glucides').value) && ! parseInt(document.querySelector('#nutritionnel_energie_kj').value)) {
+            nutri_update_complet();
+        }
+    }
+});
+
 function nutri_update_complet() {
     const types = ['tranquille', 'liqueur', 'mousseux']
     const inputTAV = document.querySelector('#nutri_simple_tav')
