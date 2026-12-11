@@ -403,12 +403,10 @@ class CtrlNutriVin {
     }
 
     public function qrcodeEANView(Base $f3) {
-        $redirect_id = sprintf("REDIRECT-01-%s", $f3->get('PARAMS.ean'));
+        $redirect_id = sprintf("REDIRECT-01-%s", preg_replace('/[^0-9]/', '', $f3->get('PARAMS.ean')));
         if($f3->get('PARAMS.qrcodeid')) {
             $redirect_id .= sprintf('-22-%s', $f3->get('PARAMS.qrcodeid'));
         }
-
-        echo $redirect_id."\n";
 
         $redirect = Redirect::findById($redirect_id);
 
